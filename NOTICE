@@ -1,0 +1,17 @@
+orbis-common — Shared cross-platform infrastructure for ps4-recomps
+https://github.com/ps4-recomps/orbis-common
+
+License: GNU General Public License v2.0 or later (GPL-2.0-or-later)
+
+Attributions & Upstream Foundations:
+- ScholarRecomp (ds2-sotfs, GPL-2.0-or-later): Windows PAL (compat_win), load-time
+  Zydis red-zone protector (redzone), CNG/OpenSSL crypto shims, and Virtual Online
+  FRPG2 RSA-2048/AES-CWC-128 cryptography.
+- shadPS4 Emulator Project (GPL-2.0-or-later): PS4 fPKG extractor (pkg_extract.cpp /
+  pkg_extract.h, adapted from upstream d339b3f7).
+- Supermedo / bloodborne_pc (GPL-2.0-or-later): Load-time SysV leaf red-zone rewriting
+  technique for Windows x64.
+- YharnamRecomp (https://github.com/ps4-recomps/YharnamRecomp): OS-agnostic in-memory
+  VFS overlay (runtime_vfs) and FromSoftware DCX/BND4/PARAM64 container helpers.
+
+No game code, firmware, or copyrighted Sony/FromSoftware assets are included.

@@ -1,0 +1,16 @@
+build/
+out/
+dist/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.pdb
+*.log
+*.tmp
+.DS_Store
+__pycache__/
+*.pyc
