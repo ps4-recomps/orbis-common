@@ -43,7 +43,7 @@ static void test_win_pal(void) {
     unlink(p1);
     unlink(p2);
 
-    int fd = open(p1, O_CREAT | O_TRUNC | O_RDWR, 0600);
+    int fd = _open(p1, _O_CREAT | _O_TRUNC | _O_RDWR | _O_BINARY, 0600);
     assert(fd >= 0);
     const char msg[] = "0123456789ABCDEF";
     assert(write(fd, msg, 16) == 16);
@@ -54,7 +54,7 @@ static void test_win_pal(void) {
     assert(memcmp(buf, "0123ZZ6789ABCDEF", 16) == 0);
 
     assert(compat_ftruncate_fd(fd, 8) == 0);
-    struct _stat64 st;
+    struct stat st;
     assert(fstat(fd, &st) == 0 && st.st_size == 8);
     close(fd);
 

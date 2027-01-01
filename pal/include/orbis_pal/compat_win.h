@@ -10,18 +10,21 @@
 #ifdef _WIN32
 #include <stdint.h>
 #include <stddef.h>
+#include <stdlib.h>
+#include <time.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <io.h>
 #include <direct.h>
-#include <process.h>
-#include <sys/stat.h>
+#include <unistd.h>
 #include <sys/types.h>
-#include <time.h>
+#include <sys/stat.h>
 
-#ifndef _SSIZE_T_DEFINED
-#include <BaseTsd.h>
-typedef SSIZE_T ssize_t;
+#ifndef O_NONBLOCK
+#define O_NONBLOCK 0
+#endif
+#ifndef O_SYNC
+#define O_SYNC 0
 #endif
 #ifndef O_CLOEXEC
 #define O_CLOEXEC _O_NOINHERIT
@@ -40,42 +43,33 @@ typedef SSIZE_T ssize_t;
 #ifndef PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP
 #define PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP PTHREAD_RECURSIVE_MUTEX_INITIALIZER
 #endif
-
-/* Windows opens files in text mode by default, translating LF <-> CRLF. */
-#define open(path, flags, ...) _open((path), (flags) | _O_BINARY, ##__VA_ARGS__)
-#define close _close
-#define read _read
-#define write _write
-#define lseek _lseeki64
-#define fstat _fstat64
-#define stat _stat64
-#define fsync _commit
-#define mkdir(path, mode) ((void)(mode), _mkdir(path))
-#define unlink _unlink
-#define rmdir _rmdir
-#define getpid _getpid
-#ifndef S_ISDIR
-#define S_ISDIR(m) (((m) & _S_IFMT) == _S_IFDIR)
+/* Protection bits for runtime_low_map and the memory backend (mapped to PAGE_* there). */
+#ifndef PROT_NONE
+#define PROT_NONE 0
+#define PROT_READ 1
+#define PROT_WRITE 2
+#define PROT_EXEC 4
 #endif
-#ifndef S_ISREG
-#define S_ISREG(m) (((m) & _S_IFMT) == _S_IFREG)
-#endif
-#ifndef F_OK
-#define F_OK 0
-#define W_OK 2
-#define R_OK 4
-#endif
-#define access _access
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-/* Positioned I/O that does not disturb the file pointer. */
+/* POSIX mkdir has a mode; the CRT's does not. */
+static inline int compat_mkdir(const char *path, int mode) { (void)mode; return _mkdir(path); }
+#define mkdir(path, mode) compat_mkdir(path, mode)
+
+/* Positioned I/O that leaves the file offset unchanged. */
 ssize_t compat_pread(int fd, void *buffer, size_t size, int64_t offset);
 ssize_t compat_pwrite(int fd, const void *buffer, size_t size, int64_t offset);
 #define pread compat_pread
 #define pwrite compat_pwrite
+
+static inline int compat_fsync(int fd) { return _commit(fd); }
+#define fsync compat_fsync
+
+static inline char *compat_realpath(const char *path, char *out) { return _fullpath(out, path, PATH_MAX); }
+#define realpath compat_realpath
 
 /* Local offset from UTC at epoch second `t`, in seconds (POSIX tm_gmtoff). */
 long compat_utc_offset(time_t t);
@@ -105,8 +99,8 @@ __attribute__((noreturn)) void orbis_longjmp(orbis_jmp_buf buffer, int value);
 /* Compatibility aliases for YharnamRecomp (bb_*) and ScholarRecomp (dcp_*). */
 typedef orbis_jmp_buf bb_jmp_buf;
 typedef orbis_jmp_buf dcp_jmp_buf;
-#define bb_setjmp  orbis_setjmp
-#define bb_longjmp orbis_longjmp
+#define bb_setjmp   orbis_setjmp
+#define bb_longjmp  orbis_longjmp
 #define dcp_setjmp  orbis_setjmp
 #define dcp_longjmp orbis_longjmp
 
