@@ -15,6 +15,7 @@ Licensed under **GPL-2.0-or-later** so both GPL-2.0+ and GPL-3.0+ projects can c
 | `vfs/` | `orbis_vfs` | OS-agnostic in-memory virtual file overlay (`runtime_vfs.{h,c}`) and FromSoftware big-endian zlib DCX + BND4 + 64-bit `PARAM` helpers (`from_dcx.{h,c}`) for zero-disk-mutation patching. |
 | `pkg/` | `orbis_pkg` | Standalone PS4 fake PKG (`fPKG`) extractor (`dcp::Package`, supporting host paths and Android SAF file descriptors) with pluggable OpenSSL (`crypto_openssl.cpp`) or Windows CNG (`crypto_win.cpp`) backends. |
 | `vonline/` | `orbis_vonline_crypto` | Self-contained RSA-2048 (CRT Montgomery + SHA-1 OAEP / X9.31) + AES-CWC-128 transport cryptography for local `127.0.0.1` Virtual Online servers (DS2 / DS3 FRPG2). |
+| `android-ui/` | `org.ps4recomps.androidui` | Pure-SDK native Android UI shell shared across `ps4-recomps` ports: PlayStation `TouchControllerOverlay` + layout editor + opacity dialog, `NativeDrawerLayout`, `IniFile`, `SettingsDialogBuilder`, `VulkanDriverStore` (Turnip downloader/manager), and `SaveArchiveHelper`. |
 | `tools/` | Scripts | Portable zero-game-code / zero-host-path leak scanner (`leak_scan.py`) and MSYS2 CLANG64 runtime DLL closure copier (`win_dll_closure.ps1`). |
 
 ## Building & Running Tests
