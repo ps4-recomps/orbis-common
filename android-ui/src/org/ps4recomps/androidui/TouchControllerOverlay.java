@@ -50,7 +50,7 @@ public final class TouchControllerOverlay extends View {
         {87, 105}, {213, 105}, {640, 105}, {773, 105}, {1067, 105}, {1193, 105},
         {160, 395}, {90, 465}, {230, 465}, {160, 535},
         {1120, 405}, {1190, 475}, {1120, 545}, {1050, 475},
-        {320, 612}, {420, 614}, {860, 614}
+        {320, 612}, {442, 614}, {838, 614}
     };
 
     private static final String PREF_OPACITY = "overlay_opacity";
