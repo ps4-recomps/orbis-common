@@ -18,6 +18,10 @@ Shared pure-Android-SDK native UI components (zero AndroidX/Gradle dependencies;
 | `SettingsDialogBuilder` | Reusable dark-themed native Android settings dialog builder (toggles, single-choice pickers, section headings, restart-needed tracking). |
 | `VulkanDriverStore` | Adrenotools `.zip` / raw `.so` Vulkan driver store + built-in GitHub Releases Turnip downloader dialog with progress bar. |
 | `SaveArchiveHelper` | PS4 `savedata/<user>/<CUSAxxxxx>` timestamped backup and atomic restore helper. |
+| `ButtonRemapDialog` | Physical gamepad 16-button remapper persisted in `SharedPreferences` (`cross=circle,...`) with live apply and reset. |
+| `TrophiesDialog` | Native Android PS4 Trophy browser rendering JSON trophy progress, grade badges, and unlock timestamps. |
+| `AppUpdateDialog` | Reusable GitHub Releases latest-version checker and download launcher. |
+| `LogReportHelper` | Bug-report zip exporter bundling recent logs, INI settings, `env.txt`, and device info (never saves or game assets). |
 
 ## CinderRecomp Integration Contract
 
