@@ -9,8 +9,11 @@ option(ORBIS_COMMON_PKG_USE_CNG "Use Windows CNG instead of OpenSSL for orbis_pk
 option(ORBIS_COMMON_BUILD_VONLINE_CRYPTO "Build FRPG2 RSA/AES-CWC-128 Virtual Online crypto library" ON)
 option(ORBIS_COMMON_BUILD_TESTS "Build standalone unit tests" OFF)
 
-# ---- 1. PAL (Windows POSIX glue + non-SEH setjmp/longjmp; optional Zydis redzone) ----
-add_library(orbis_pal STATIC pal/src/compat_win.c)
+# ---- 1. PAL (Windows & macOS POSIX/VM glue; optional Zydis redzone on Windows) ----
+add_library(orbis_pal STATIC
+    pal/src/compat_win.c
+    pal/src/compat_macos.c
+)
 target_include_directories(orbis_pal PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/pal/include
     ${CMAKE_CURRENT_SOURCE_DIR}/pal/include/orbis_pal
